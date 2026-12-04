@@ -437,8 +437,30 @@ function Home() {
             <header className="topbar">
                 <a href="/" className="brand">
                     <span className="brand-icon">
-                        <ShieldCheck size={23} />
-                    </span>
+    <svg width="29" height="29" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="farolTower" x1="12" y1="7" x2="28" y2="35" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#D7E9FF"/>
+            <stop offset="1" stopColor="#5487FF"/>
+        </linearGradient>
+        <linearGradient id="farolBeam" x1="23" y1="8" x2="37" y2="20" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#8DC5FF" stopOpacity=".85"/>
+            <stop offset="1" stopColor="#5684FF" stopOpacity=".08"/>
+        </linearGradient>
+    </defs>
+
+    <path d="M23 9L37 4V21L23 15V9Z" fill="url(#farolBeam)"/>
+
+    <path d="M14 12H26L24.5 16H15.5L14 12Z" fill="#A9D2FF"/>
+    <path d="M16 7H24V12H16V7Z" fill="url(#farolTower)"/>
+    <path d="M14 6L20 3L26 6V8H14V6Z" fill="#D7E9FF"/>
+
+    <path d="M15.5 16H24.5L28 34H12L15.5 16Z" fill="url(#farolTower)"/>
+    <path d="M18 19H22L23.5 29H16.5L18 19Z" fill="#263A68"/>
+
+    <path d="M10 35H30" stroke="#A9D2FF" strokeWidth="2.5" strokeLinecap="round"/>
+</svg>
+</span>
                     <span className="brand-name">FAROL</span>
                 </a>
 
@@ -891,3 +913,9 @@ function Home() {
 }
 
 export default Home;
+
+
+
+
+
+

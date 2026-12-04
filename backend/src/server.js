@@ -8,6 +8,8 @@ const { verifyIdentity } = require("./services/identityVerification");
 const { analyzeUrl } = require("./services/urlRiskAnalysis");
 const { analyzeMessage } = require("./services/messageAnalysis");
 const { analyzeTransaction } = require("./services/web3Analysis");
+const db = require("./services/database");
+const { registerIdentity } = require("./services/identityRegistry");
 
 const app = express();
 
@@ -235,8 +237,22 @@ app.post("/api/analyze-transaction", web3Limiter, (req, res) => {
     }
 });
 
+function ensureDemoIdentity() {
+    const existing = db.prepare("SELECT id FROM identities WHERE domain = ?").get("empresa.example");
+    if (!existing) {
+        registerIdentity({ name: "Empresa Demonstração", domain: "empresa.example" });
+        console.log("Identidade de demonstração empresa.example registrada.");
+    }
+}
+try {
+    ensureDemoIdentity();
+} catch (error) {
+    console.error("Não foi possível registrar a identidade de demonstração:", error.message);
+}
+
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
     console.log(`Servidor iniciado em http://localhost:${PORT}`);
 });
+

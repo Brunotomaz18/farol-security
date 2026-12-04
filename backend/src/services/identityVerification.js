@@ -1,15 +1,15 @@
-Ôªøconst fs = require("node:fs");
+const fs = require("node:fs");
 const path = require("node:path");
 const db = require("./database");
 const { verifySignature } = require("./signatures");
 
-const publicKeyPath = path.join(__dirname, "../../secrets/public.pem");
+const publicKeyPath = fs.existsSync("/etc/secrets/public.pem") ? "/etc/secrets/public.pem" : path.join(__dirname, "../../secrets/public.pem");
 
 function verifyIdentity(domain) {
     if (typeof domain !== "string" || !domain.trim()) {
         return {
             status: "unverified",
-            message: "Informe um dom√≠nio v√°lido."
+            message: "Informe um domÌnio v·lido."
         };
     }
 
@@ -21,7 +21,7 @@ function verifyIdentity(domain) {
     if (!validDomain.test(normalizedDomain)) {
         return {
             status: "unverified",
-            message: "O dom√≠nio informado √© inv√°lido."
+            message: "O domÌnio informado È inv·lido."
         };
     }
 
@@ -35,8 +35,8 @@ function verifyIdentity(domain) {
         return {
             status: "unrecognized",
             domain: normalizedDomain,
-            message: "Esta identidade n√£o possui registro na autoridade de demonstra√ß√£o do FAROL.",
-            explanation: "A aus√™ncia de registro n√£o significa que o endere√ßo seja fraudulento."
+            message: "Esta identidade n„o possui registro na autoridade de demonstraÁ„o do FAROL.",
+            explanation: "A ausÍncia de registro n„o significa que o endereÁo seja fraudulento."
         };
     }
 
@@ -44,7 +44,7 @@ function verifyIdentity(domain) {
         return {
             status: "unverified",
             domain: normalizedDomain,
-            message: "O registro desta identidade n√£o est√° ativo."
+            message: "O registro desta identidade n„o est· ativo."
         };
     }
 
@@ -52,7 +52,7 @@ function verifyIdentity(domain) {
         return {
             status: "unverified",
             domain: normalizedDomain,
-            message: "A chave p√∫blica confi√°vel da autoridade n√£o est√° dispon√≠vel."
+            message: "A chave p˙blica confi·vel da autoridade n„o est· disponÌvel."
         };
     }
 
@@ -68,7 +68,7 @@ function verifyIdentity(domain) {
         return {
             status: "unverified",
             domain: normalizedDomain,
-            message: "N√£o existe uma assinatura digital v√°lida dispon√≠vel para este registro."
+            message: "N„o existe uma assinatura digital v·lida disponÌvel para este registro."
         };
     }
 
@@ -89,8 +89,8 @@ function verifyIdentity(domain) {
         return {
             status: "unverified",
             domain: normalizedDomain,
-            message: "A assinatura digital n√£o confere com os dados cadastrados.",
-            explanation: "Os dados podem ter sido alterados ou a assinatura pode estar inv√°lida."
+            message: "A assinatura digital n„o confere com os dados cadastrados.",
+            explanation: "Os dados podem ter sido alterados ou a assinatura pode estar inv·lida."
         };
     }
 
@@ -105,10 +105,11 @@ function verifyIdentity(domain) {
             algorithm: "Ed25519"
         },
         authority: "FAROL Demo Authority",
-        message: "Identidade reconhecida e assinatura digital v√°lida."
+        message: "Identidade reconhecida e assinatura digital v·lida."
     };
 }
 
 module.exports = {
     verifyIdentity
 };
+

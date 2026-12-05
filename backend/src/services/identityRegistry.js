@@ -8,7 +8,7 @@ const publicKeyPath = fs.existsSync("/etc/secrets/public.pem") ? "/etc/secrets/p
 
 function loadPrivateKey() {
     if (!fs.existsSync(privateKeyPath)) {
-        throw new Error("Chave privada da autoridade n„o encontrada.");
+        throw new Error("Chave privada da autoridade n√£o encontrada.");
     }
 
     return fs.readFileSync(privateKeyPath, "utf8");
@@ -21,7 +21,7 @@ function registerIdentity({ name, domain }) {
         !name.trim() ||
         !domain.trim()
     ) {
-        throw new Error("Nome e domÌnio s„o obrigatÛrios.");
+        throw new Error("Nome e dom√≠nio s√£o obrigat√≥rios.");
     }
 
     const normalizedName = name.trim();
@@ -31,18 +31,18 @@ function registerIdentity({ name, domain }) {
         normalizedName.length > 120 ||
         normalizedDomain.length > 253
     ) {
-        throw new Error("Nome ou domÌnio excede o tamanho permitido.");
+        throw new Error("Nome ou dom√≠nio excede o tamanho permitido.");
     }
 
     const validDomain =
         /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*$/;
 
     if (!validDomain.test(normalizedDomain)) {
-        throw new Error("DomÌnio inv·lido.");
+        throw new Error("Dom√≠nio inv√°lido.");
     }
 
     if (!fs.existsSync(publicKeyPath)) {
-        throw new Error("Chave p˙blica da autoridade n„o encontrada.");
+        throw new Error("Chave p√∫blica da autoridade n√£o encontrada.");
     }
 
     const identityData = {
